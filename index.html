@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="bgFx" class="bg-fx" aria-hidden="true">
+  <div class="rainbow-layer">
+    <div class="rainbow-arc rainbow-a"></div>
+    <div class="rainbow-arc rainbow-b"></div>
+    <div class="rainbow-arc rainbow-c"></div>
+  </div>
+  <div class="stars-layer"></div>
+</div>
+  <div class="app">
+    <aside class="sidebar card">
+      <div class="brand">
+        <h1>Todo Pro</h1>
+        <button class="btn secondary" id="themeBtn">Dark</button>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="newListBtn">New List</button>
+        <button class="btn secondary" id="clearDoneBtn">Clear Done</button>
+      </div>
+
+      <div class="lists" id="lists"></div>
+      <div class="meta" id="storageInfo"></div>
+    </aside>
+
+    <main class="main card">
+      <div class="topbar">
+        <div class="title-wrap">
+          <input id="listName" value="My Tasks" aria-label="List name" />
+          <button class="icon-btn" id="renameBtn">Rename</button>
+        </div>
+
+        <div class="row progress-row">
+          <div class="progress"><div id="progressBar"></div></div>
+          <div class="meta" id="progressText">0% complete</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Search tasks..." />
+        <button class="btn secondary" id="exportBtn">Export</button>
+        <label class="btn secondary import-label">
+          Import
+          <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+      </div>
+
+      <div class="controls">
+        <input id="taskTitleInput" placeholder="Task title" />
+        <textarea id="taskDetailsInput" placeholder="Write the task details here..."></textarea>
+        <input id="dueInput" type="date" />
+        <select id="priorityInput">
+          <option value="Low">Low priority</option>
+          <option value="Medium" selected>Medium priority</option>
+          <option value="High">High priority</option>
+        </select>
+        <button class="btn add-btn" id="addBtn">Add Task</button>
+      </div>
+
+      <div class="row">
+        <select id="filterStatus">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="filterPriority">
+          <option value="all">All priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <button class="btn secondary" id="sortBtn">Sort by Due Date</button>
+      </div>
+
+      <div class="tasks" id="tasks"></div>
+    </main>
+  </div>
+
+  <template id="taskTpl">
+    <article class="task" draggable="true">
+      <input type="checkbox" class="check" />
+      <div class="task-content">
+        <p class="task-title"></p>
+        <p class="task-details"></p>
+        <div class="task-sub"></div>
+        <div class="subtasks"></div>
+
+        <div class="task-editor">
+          <input class="editText" placeholder="Edit task title" />
+          <textarea class="editDetails" placeholder="Edit task details"></textarea>
+          <input class="editDue" type="date" />
+          <select class="editPriority">
+            <option value="Low">Low priority</option>
+            <option value="Medium">Medium priority</option>
+            <option value="High">High priority</option>
+          </select>
+          <button class="btn saveEdit">Save</button>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <button class="icon-btn editBtn">Edit</button>
+        <button class="icon-btn subBtn">Subtask</button>
+        <button class="icon-btn danger delBtn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
